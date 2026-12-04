@@ -48,19 +48,37 @@ function addMessage(text, who) {
 }
 
 // 4. Send the question to ChatServlet and show the reply
+
+// 4. Send the question and show a reply
 function sendMessage(text) {
   addMessage(text, 'user');
   var waiting = addMessage('Thinking...', 'bot');
 
-  fetch('chat', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: 'message=' + encodeURIComponent(text)
-  })
-    .then(function (response) { return response.text(); })
-    .then(function (reply) { waiting.textContent = reply; })
-    .catch(function () { waiting.textContent = 'Sorry, I could not reach the server.'; });
+  var question = text.toLowerCase();
+  var reply = '';
+
+  if (question.includes('easy')) {
+    reply = 'Try vegetable pulao, tomato rice, or bread omelette!';
+  }
+  else if (question.includes('vegetarian')) {
+    reply = 'Try paneer curry, veg biryani, or aloo paratha!';
+  }
+  else if (question.includes('suggest')) {
+    reply = 'How about vegetable fried rice? It is simple and tasty!';
+  }
+  else if (question.includes('ingredient')) {
+    reply = 'Tell me the dish name, and I can suggest its ingredients!';
+  }
+  else if (question.includes('hello') || question.includes('hi')) {
+    reply = 'Hello! Welcome to Chef Bot. What would you like to cook?';
+  }
+  else {
+    reply = 'I can suggest easy and vegetarian recipes. Try asking me about them!';
+  }
+
+  waiting.textContent = reply;
 }
+
 
 // 5. When the form is submitted
 document.getElementById('chat-form').onsubmit = function (e) {
